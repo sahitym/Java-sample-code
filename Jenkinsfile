@@ -1,4 +1,4 @@
-@Library('shared-lib@ci-libs') _
+@Library('shared-lib@release-V1.0') _
 pipeline {
   agent none
   stages {
