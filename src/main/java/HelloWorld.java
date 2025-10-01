@@ -21,7 +21,7 @@ public class HelloWorld {
         int port = 8009;
         HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
         server.createContext("/", exchange -> {
-            String response = "Successfully deployed java application via jenkins shared library ";
+            String response = "Successfully deployed java application via jenkins shared library. ";
             byte[] bytes = response.getBytes();
             exchange.sendResponseHeaders(200, bytes.length);
             try {
