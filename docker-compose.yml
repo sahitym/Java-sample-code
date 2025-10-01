@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  web:
+    image: "${IMAGE_FULL}"                # Jenkins sets IMAGE_FULL => registry/repo:tag
+    container_name: web_app
+    restart: always
+    environment:
+      - NODE_ENV=${NODE_ENV:-production}
+      - PORT=${PORT:-8009}                # internal app port
+    ports:
+      - "${HOST_PORT:-8009}:8009"         # expose host 8009 -> container 8009
+    volumes:
+      - web_data:/usr/src/app/data
+      - ./logs:/var/log/myapp             # optional: store logs on disk
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8009/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+
+volumes:
+  web_data:
